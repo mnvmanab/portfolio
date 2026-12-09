@@ -111,6 +111,7 @@ type Task = {
    */
   expectedImpact?: {
     metrics: { label: string; before: string; after: string; context?: string }[]
+    note?: string
   }
 }
 
