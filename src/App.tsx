@@ -3,7 +3,6 @@ import HeroEditorialSection from './components/sections/HeroEditorialSection'
 import ExperienceSection from './components/sections/ExperienceSection'
 import DisciplinesSection from './components/sections/DisciplinesSection'
 import ProjectsPaperSection from './components/sections/ProjectsPaperSection'
-// import BeforeAfterPaperSection from './components/sections/BeforeAfterPaperSection' // hidden for now
 import ContactSection from './components/sections/ContactSection'
 import TutorMePage from './pages/TutorMePage'
 import SpendWisePage from './pages/SpendWisePage'
@@ -55,7 +54,6 @@ export default function App() {
       <ExperienceSection />
       <DisciplinesSection />
       <ProjectsPaperSection />
-      {/* <BeforeAfterPaperSection /> */}
       <ContactSection />
     </main>
   )

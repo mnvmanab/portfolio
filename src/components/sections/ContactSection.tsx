@@ -1,6 +1,6 @@
 import FadeIn from '../common/FadeIn'
 import { ACCENT } from '../../data/theme'
-import { LINKEDIN_URL, SHOW_AVAILABILITY, SOCIALS } from '../../data/site'
+import { LINKEDIN_URL, SHOW_AVAILABILITY } from '../../data/site'
 
 /**
  * "Get In Touch" from the Claude Design project — the closing paper sheet.
@@ -129,25 +129,6 @@ export default function ContactSection() {
           )}
         </div>
 
-        {/* Footer rule — lives inside the panel, not as its own bar */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-5 border-t border-[#ded8cc] pt-[18px] sm:mt-12 sm:flex-row sm:gap-7 lg:mt-14">
-          <span className="text-[13px] text-[#6f695f]">
-            © 2026 Manab. All rights reserved.
-          </span>
-          <div className="flex flex-wrap items-center justify-center gap-7">
-            {SOCIALS.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#14110e] transition-colors duration-200 hover:text-[#b03d27]"
-              >
-                {s.label}
-              </a>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   )

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import FadeIn from '../common/FadeIn'
 import { ACCENT } from '../../data/theme'
-import { ROLES } from '../../data/experience'
+import { ROLES, totalMonths, yearsShipping } from '../../data/experience'
 import type { Role } from '../../data/experience'
 
 /**
@@ -14,24 +14,13 @@ import type { Role } from '../../data/experience'
 
 
 /**
- * Total time across every role, floored to whole years — e.g. "4+ YEARS".
- * Derived rather than hardcoded so it stays correct as the open role runs on.
+ * Caption for the experience header, e.g. "4+ YEARS" or "7 MOS".
+ * Thin wrapper around the shared helpers in data/experience so the hero stat
+ * and this caption stay in lockstep.
  */
 function durationLabel(roles: Role[]) {
-  const now = new Date()
-  const months = roles.reduce((sum, role) => {
-    const start = new Date(role.from[0], role.from[1])
-    const end = role.to ? new Date(role.to[0], role.to[1]) : now
-    // Closed ranges count their final month; an open range runs to today.
-    const m =
-      (end.getFullYear() - start.getFullYear()) * 12 +
-      (end.getMonth() - start.getMonth()) +
-      (role.to ? 1 : 0)
-    return sum + Math.max(0, m)
-  }, 0)
-
-  const years = Math.floor(months / 12)
-  return years ? `${years}+ YEARS` : `${months} MOS`
+  const y = yearsShipping(roles)
+  return y ? `${y}+ YEARS` : `${totalMonths(roles)} MOS`
 }
 
 /** The bent paperclip pinned to the top-right of the current role. */
@@ -70,7 +59,11 @@ function RoleCard({ role, pinned = false }: { role: Role; pinned?: boolean }) {
     >
       {pinned && <Paperclip />}
 
-      <div className="relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-md bg-[#e4ded1]">
+      <div
+        className={`relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-md ${
+          role.logoStyle === 'light' ? 'bg-white p-[9px]' : 'bg-[#e4ded1]'
+        }`}
+      >
         {role.logo ? (
           <img
             src={role.logo}
@@ -201,7 +194,7 @@ export default function ExperienceSection() {
                 aria-expanded={expanded}
                 className="inline-flex items-center gap-[11px] rounded-full border border-[#cfc7b8] bg-[#f4f1ea] px-6 py-[13px] text-[13px] font-semibold text-[#14110e] transition-colors duration-200 hover:border-[#14110e] hover:bg-[#eae5da]"
               >
-                {expanded ? 'Show less' : `View all ${ROLES.length}`}
+                {expanded ? 'Show less' : 'View all'}
                 <span
                   className="inline-flex transition-transform duration-[250ms]"
                   style={{

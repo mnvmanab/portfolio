@@ -77,31 +77,6 @@ export default function SpendWisePage() {
             </span>
           </div>
 
-          <a
-            href="/spendwise/index.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[12px] font-semibold transition-colors duration-200"
-            style={{ borderColor: COLORS.rule, color: COLORS.ink }}
-            aria-label="Open case study in a new tab"
-          >
-            Open full page
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 13 13"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M2 11L11 2M11 2H4.8M11 2v6.2"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </a>
         </div>
       </motion.header>
 

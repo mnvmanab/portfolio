@@ -11,20 +11,6 @@ import type { Project } from '../../data/projects'
  */
 
 
-function ArrowDiagonal() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
-      <path
-        d="M2 11L11 2M11 2H4.8M11 2v6.2"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
-
 function ArrowRight() {
   return (
     <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
@@ -228,14 +214,15 @@ export default function ProjectsPaperSection() {
           </div>
         </div>
 
-        {/* ← point at an archive page when one exists */}
+        {/* View archive button hidden until an archive page exists. Restore:
         <a
-          href="#"
+          href="/archive"
           className="inline-flex shrink-0 items-center gap-2.5 self-start rounded-full border border-[#cfc7b8] px-[22px] py-[13px] text-[13px] font-semibold text-[#14110e] transition-colors duration-200 hover:border-[#14110e] hover:bg-[#eae5da] sm:self-auto"
         >
           View archive
           <ArrowDiagonal />
         </a>
+        */}
       </FadeIn>
 
       {/* Grid */}

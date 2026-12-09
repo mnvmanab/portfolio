@@ -3,10 +3,9 @@
  *
  * There is deliberately no email address here — contact routes through
  * LinkedIn so no inbox is exposed on a public page.
- *
- * TODO (placeholders that still need real values):
- *   - The third hero stat ('India / IST') is a placeholder for your city.
  */
+
+import { ROLES, yearsShipping } from './experience'
 
 export const LINKEDIN_URL =
   'https://www.linkedin.com/in/manab-jyoti-gogoi-861953222/'
@@ -20,12 +19,11 @@ export const NAV = [
 
 /** Three-up stat row under the hero copy. */
 export const HERO_STATS = [
-  // Matches the "4+ YEARS" the experience section computes from ROLES.
-  // If you edit a role's dates, update this by hand too.
-  { value: '4', suffix: '+', label: 'Years shipping' },
+  // Derived from ROLES so the hero figure can never drift out of sync with
+  // the experience section's "N+ YEARS" caption.
+  { value: String(yearsShipping(ROLES)), suffix: '+', label: 'Years shipping' },
   { value: 'B2B', suffix: ' & SaaS', label: 'Domain' },
-  // ← replace with your city / timezone
-  { value: 'India', suffix: '', label: 'IST' },
+  { value: 'India', suffix: '', label: 'Based in' },
 ]
 
 /** Portrait on the hero lanyard badge. null renders a labelled slot. */

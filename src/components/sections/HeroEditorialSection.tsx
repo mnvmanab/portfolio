@@ -147,13 +147,16 @@ export default function HeroEditorialSection() {
                 Let&apos;s connect
                 <ArrowGlyph />
               </a>
-              {/* ← point at your CV PDF, e.g. /manab-cv.pdf */}
+              {/* Download CV button hidden until a CV PDF is ready. When you
+                  have one, drop the file at /public/manab-cv.pdf and restore:
               <a
-                href="#"
+                href="/manab-cv.pdf"
+                download
                 className="inline-flex items-center gap-2.5 rounded-full border border-[#cfc7b8] px-[26px] py-[15px] text-sm font-semibold text-[#14110e] transition-colors duration-200 hover:border-[#14110e] hover:bg-[#eae5da]"
               >
                 Download CV
               </a>
+              */}
             </FadeIn>
 
             {/* Stats */}

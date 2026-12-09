@@ -7,10 +7,10 @@ import { ACCENT, COLORS } from '../data/theme'
  * Tutor Me case study page.
  *
  * The case study itself is a fully self-contained HTML page at
- * public/tutorme/index.html — it has its own reset, its own font pairing
- * (Fraunces + Inter + JetBrains Mono), its own light/dark theme, and its
- * own inline SVG mockups. Inlining it into this React tree would fight
- * the portfolio's global `* { margin: 0 }` and its Kanit body font.
+ * public/tutorme/index.html — it has its own reset, its own font stack
+ * (Fraunces + Montserrat + Manrope + JetBrains Mono), and its own inline
+ * SVG mockups. Inlining it into this React tree would fight the
+ * portfolio's global `* { margin: 0 }` and its Kanit body font.
  *
  * So we host it inside a portfolio-styled top bar and iframe the document.
  * The React app owns the route (hash-based, via App.tsx); the iframe owns
@@ -67,42 +67,10 @@ export default function TutorMePage() {
               className="text-[11px] font-bold uppercase tracking-[0.16em]"
               style={{ color: ACCENT }}
             >
-              02 — Tutor Me
-            </span>
-            <span className="h-px w-6" style={{ background: COLORS.rule }} />
-            <span
-              className="text-[11px] font-medium uppercase tracking-[0.14em]"
-              style={{ color: COLORS.muted }}
-            >
-              Case study · 2026
+              03 — Tutor Me
             </span>
           </div>
 
-          <a
-            href="/tutorme/index.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[12px] font-semibold transition-colors duration-200"
-            style={{ borderColor: COLORS.rule, color: COLORS.ink }}
-            aria-label="Open case study in a new tab"
-          >
-            Open full page
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 13 13"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M2 11L11 2M11 2H4.8M11 2v6.2"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </a>
         </div>
       </motion.header>
 
@@ -113,7 +81,7 @@ export default function TutorMePage() {
         src="/tutorme/index.html"
         title="Tutor Me case study"
         className="w-full flex-1 border-0"
-        style={{ minHeight: 'calc(100vh - 52px)', background: COLORS.paperSheet }}
+        style={{ minHeight: 'calc(100dvh - 52px)', background: COLORS.paperSheet }}
         loading="eager"
       />
     </div>

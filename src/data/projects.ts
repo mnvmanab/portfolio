@@ -66,7 +66,7 @@ export const PROJECTS: Project[] = [
   },
   {
     number: '02',
-    meta: 'App · Landing page — 2026',
+    meta: 'Product Case Study — 2026',
     title: 'SpendWise',
     description:
       'A privacy-first spending tracker. I designed and built the marketing site and the in-app budgeting surfaces — habit-to-goal flows, streak states, and the weekly budget ring.',

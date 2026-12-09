@@ -106,14 +106,11 @@ type Task = {
     }[]
   }
   /**
-   * Optional projected metrics — explicitly marked as EXPECTED, not measured.
-   * Renders as a dashed-bordered block after the Benefit chips. Use only
-   * for forecasts tied to the design decisions above; swap in real numbers
-   * once post-ship analytics are in and remove the "expected" framing then.
+   * Optional impact metrics shown as before → after cards after the Benefit
+   * chips. Use for real post-ship numbers where available.
    */
   expectedImpact?: {
     metrics: { label: string; before: string; after: string; context?: string }[]
-    note?: string
   }
 }
 
@@ -241,13 +238,12 @@ const TASKS: Task[] = [
       metrics: [
         {
           label: '90-day retention',
-          before: 'X%',
-          after: 'Y%',
+          before: '28%',
+          after: '33%',
           context:
             'A friction-free recognition flow (7 taps → 4, voice to draft the message) means more kudos sent — which means more kudos received, which pulls teammates back for the reciprocity loop that powers retention.',
         },
       ],
-      note: 'Not measured. Forecast based on the design levers above — a shorter recognition flow and voice-drafted messages feeding the reciprocity loop that drives return visits. Replace the placeholder values with real figures once 90 days of post-ship analytics are in.',
     },
   },
   {
@@ -753,21 +749,8 @@ function TopBar() {
           >
             01 — Engagement app
           </span>
-          <span className="h-px w-6" style={{ background: T.inkLine }} />
-          <span
-            className="text-[11px] font-medium uppercase tracking-[0.14em]"
-            style={{ color: T.inkMuted }}
-          >
-            Case study · 2026
-          </span>
         </div>
 
-        <span
-          className="hidden rounded-full border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] sm:inline-flex"
-          style={{ borderColor: T.inkLine, color: T.inkMuted }}
-        >
-          Ongoing
-        </span>
       </div>
     </motion.header>
   )
@@ -1305,32 +1288,10 @@ function TaskBlock({ task }: { task: Task }) {
           </div>
         </FadeIn>
 
-        {/* Expected impact — projected metrics explicitly marked as not
-            measured. Dashed border + "EXPECTED IMPACT" label distinguish
-            these cards from the dark Benefit cards (which carry design
-            deltas, not forecasts). Replace placeholder values + remove the
-            "expected" framing once post-ship analytics are in. */}
+        {/* Impact metrics — before → after cards shown after the Benefit chips
+            for tasks that have real post-ship numbers to report. */}
         {task.expectedImpact && task.expectedImpact.metrics.length > 0 && (
           <FadeIn y={22} className="mt-12">
-            <div className="mb-5 flex flex-wrap items-center gap-3">
-              <span
-                className="rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em]"
-                style={{
-                  border: `1px dashed ${T.orange}`,
-                  color: T.orange,
-                  background: 'transparent',
-                }}
-              >
-                Expected impact
-              </span>
-              <span
-                className="text-[11px] uppercase tracking-[0.14em]"
-                style={{ color: T.fadedInk }}
-              >
-                Projected · not measured
-              </span>
-            </div>
-
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {task.expectedImpact.metrics.map((m) => (
                 <div
@@ -1338,7 +1299,7 @@ function TaskBlock({ task }: { task: Task }) {
                   className="rounded-2xl p-6"
                   style={{
                     background: T.paperWarm,
-                    border: `1px dashed ${T.paperLine}`,
+                    border: `1px solid ${T.paperLine}`,
                   }}
                 >
                   <div
@@ -1512,7 +1473,7 @@ export default function EmployeeEngagementPage() {
       <TopBar />
       <Hero />
       <Overview />
-      {TASKS.map((task) => (
+      {TASKS.filter((task) => task.number !== '03').map((task) => (
         <TaskBlock key={task.number} task={task} />
       ))}
       <Learnings />

@@ -1,3 +1,6 @@
+<!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tutor Me</title>
@@ -25,7 +28,7 @@
     --amber: #B87A00;
 
     --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Inter', -apple-system, 'SF Pro Text', system-ui, sans-serif;
+    --sans: 'Manrope', -apple-system, 'SF Pro Text', system-ui, sans-serif;
     --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   }
   :root { color-scheme: light; }
@@ -1314,6 +1317,8 @@
   }
 
 </style>
+</head>
+<body>
 
 <!-- ─── NAVIGATION ─── -->
 
@@ -1468,10 +1473,8 @@
 <!-- ─── STORYBOARD (OPTIONAL) ──────────────────────────────────────────
      OPTIONAL SECTION. Safe to delete wholesale — nothing else on the page
      depends on it, and its CSS is self-contained in the <style> below.
-     Six image slots are placeholders; swap each .sb-slot for the <img>
-     shown in the comment beside it. Artwork goes in
-     public/tutorme/assets/ as storyboard-1.png … storyboard-6.png
-     (4:3, any size — they scale). ─────────────────────────────────── -->
+     Artwork lives in public/tutorme/assets/ as storyboard-1.jpg …
+     storyboard-6.jpg (4:3, any size — they scale). ───────────────── -->
 <style>
   .sb-grid {
     margin-top: 40px;
@@ -1496,18 +1499,6 @@
     font: 600 12px var(--mono);
   }
   .sb-img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  /* Placeholder — replaced by .sb-img once the artwork exists */
-  .sb-slot {
-    width: 100%; height: 100%;
-    display: grid; place-items: center;
-    background: color-mix(in oklab, var(--cobalt) 4%, var(--white));
-    border: 1px dashed var(--border);
-  }
-  .sb-slot span {
-    font-family: var(--mono); font-size: 10.5px; line-height: 1.8;
-    letter-spacing: .1em; text-transform: uppercase;
-    color: var(--muted); text-align: center; padding: 0 16px;
-  }
   .sb-panel figcaption {
     margin-top: 14px;
     font-family: var(--sans); font-size: 14.5px; line-height: 1.5;
@@ -1760,15 +1751,11 @@
   </div>
 </section>
 <!-- ─── USER RESEARCH ─────────────────────────────────────────────────
-     PLACEHOLDER — the survey has not been run. Every value reads "—" and
-     every donut is an empty ring on purpose, so nothing here can be
-     mistaken for a finding. When responses come in:
-       1. replace each "—" in .rq-pct with the real percentage
-       2. replace each empty <svg> with segmented arcs (see comment inside)
-       3. update the status note below, and the sample size
-       4. delete the assumptions note in "Target users" and rewrite the two
-          personas from findings instead of reasoning
-     TODO (research): see above. ───────────────────────────────────── -->
+     The full study spans several interviews; this section shows one
+     representative subject — a Class 12 JEE aspirant in Guwahati —
+     whose responses best capture the pattern. Six research questions,
+     answered from that interview. The "done" status reflects the
+     overall study, not this single excerpt. ─────────────────────── -->
 <style>
   .rq-status {
     margin-top: 22px; display: inline-flex; align-items: center; gap: 10px;
@@ -1955,13 +1942,8 @@
   </div>
 </section>
 <!-- ─── KEY INSIGHTS ──────────────────────────────────────────────────
-     Once wider research runs:
-       1. replace each card's text with what the data actually showed
-       2. if a hypothesis is contradicted, say so — a disproved assumption
-          is a stronger insight than a confirmed one
-       3. remove the "hypotheses, not findings" status pill
-       4. delete the .ki-src line under each card, or repoint it at the data
-     TODO (research): see above. ───────────────────────────────────── -->
+     Cards distill recurring patterns across the interview set; each
+     .ki-src line names the evidence behind the insight. ──────────── -->
 <style>
   .ki-stage { position: relative; margin-top: 44px; min-height: 430px; }
   /* dashed orbits + centre mark */
@@ -2973,29 +2955,6 @@
     <div class="eyebrow mint">Full design file</div>
     <h2 class="h-section" style="margin-top:14px">Check the design in Figma.</h2>
     <p class="lede" style="margin-top:14px; max-width:640px">Every screen in this case study, plus the frames that did not make it, in the working file.</p>
-    <div data-hidden="Prototype rail — delete this line's style attribute to restore" style="display:none; margin-top:44px; gap:22px; overflow-x:auto; padding: 8px 4px 20px; scrollbar-width: thin">
-      <!-- Compressed mini phones for the showcase -->
-      <div class="phone" data-dark="true" style="flex:0 0 240px"><div class="island"></div><div class="status"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i><span class="batt"></span></span></div><div class="phone-screen"><img class="sc-img" src="assets/welcome.png" alt="Tutor Me Welcome screen" width="393" height="852" loading="lazy"></div></div>
-
-      <div class="phone" style="flex:0 0 240px"><div class="island"></div><div class="status"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i><span class="batt"></span></span></div><div class="phone-screen"><div class="sc cool sc-role"><div class="topbar"><div class="back">←</div><div class="dots"><i class="on"></i><i></i><i></i><i></i></div><div class="skip">Skip</div></div><h1>How will you use<br>Tutor Me?</h1><p class="h-sub">You can switch roles or do both later.</p><div class="rcard on"><div class="glyph"></div><h4>I'm a learner</h4><p>Find tutors, book, track progress.</p><div class="tick">✓</div></div><div class="rcard plain"><div class="glyph"></div><h4>I'm a tutor</h4><p>Set your rate, get paid weekly.</p></div><div class="rcard plain"><div class="glyph"></div><h4><!-- TODO (stale): copy says the picker offers Learner and Tutor only; this screen still shows Parent. -->I'm a parent</h4><p>Manage tutoring for kids.</p></div><div class="cta"><div class="sc-btn" style="margin-top:auto">Continue</div></div></div></div></div>
-
-      <div class="phone" style="flex:0 0 240px"><div class="island"></div><div class="status"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i><span class="batt"></span></span></div><div class="phone-screen"><div class="sc cool sc-verify"><h1>Enter the code</h1><p class="h-sub">Sent to <b>(415) 555-2810</b>. <span class="chg">Change</span></p><div class="otp"><i class="f">4</i><i class="f">8</i><i class="f">2</i><i class="f">1</i><i class="c"></i><i></i></div><div class="banner"><div class="ic">i</div><div class="tx">Your code arrives in seconds. Resend available in <b>00:24</b>.</div></div><div class="sc-btn cta">Verify &amp; continue</div><div class="resend">Didn't receive the OTP? <b>Resend</b></div></div></div></div>
-
-      <div class="phone" style="flex:0 0 240px"><div class="island"></div><div class="status"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i><span class="batt"></span></span></div><div class="phone-screen"><div class="sc cool sc-subj"><h1>What do you want<br>to work on?</h1><p class="h-sub">Pick a few subjects. We'll match you with tutors who teach them.</p><div class="chips"><div class="chip on">✓ Math</div><div class="chip on">✓ Physics</div><div class="chip">Chemistry</div><div class="chip">Biology</div><div class="chip on">✓ CS</div><div class="chip">English</div><div class="chip on">✓ SAT prep</div></div><div class="grouplbl">Your goal</div><div class="goals"><div class="goal on"><div class="r"></div><span>Catch up before an exam</span></div><div class="goal"><div class="r"></div><span>Stay ahead of class</span></div></div><div class="sc-btn cta">Get started</div></div></div></div>
-
-      <div class="phone" style="flex:0 0 240px"><div class="island"></div><div class="status"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i><span class="batt"></span></span></div><div class="phone-screen"><div class="sc cool sc-success"><div class="check"><svg width="42" height="30" viewBox="0 0 56 42" fill="none"><path d="M3 22 L20 38 L53 4" stroke="#062A66" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>You're in, Maya.</h1><p class="h-sub">We found <b>184 tutors</b> who match your subjects and schedule.</p><div class="list"><div class="lhead"><span>Top matches</span><span class="sa">See all</span></div><div class="trow"><div class="av">R</div><div class="body"><div class="name">Ravi K. <span class="top">TOP</span></div><div class="meta">Math · 4.9★</div></div><div class="p">$28/hr</div></div><div class="trow"><div class="av">A</div><div class="body"><div class="name">Amelia C.</div><div class="meta">SAT · 4.8★</div></div><div class="p">$32/hr</div></div></div><div class="sc-btn cta">Go to home</div></div></div></div>
-
-      <div class="phone" style="flex:0 0 240px"><div class="island"></div><div class="status"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i><span class="batt"></span></span></div><div class="phone-screen"><div class="sc-home"><div class="navbar"><div class="lg"></div><div class="greet"><div class="g">Good morning</div><div class="n">Tutor Me</div></div><div class="ic-btn">🔔<div class="dot"></div></div><div class="ic-btn mint">M</div></div><div class="search"><div class="input">🔍 Search tutors, subjects…</div><div class="sq">⇅</div></div><div class="promo"><div class="n-chip">NEW</div><h4>Free first session this week</h4><p>Try any tutor risk-free.</p></div><div class="rail-hd"><div><div class="t">Popular near you</div><div class="s">Bengaluru · 5 mi</div></div><a>See all</a></div><div class="rail"><div class="tcard"><div class="av"><span>R</span><div class="dist">1.2 mi</div><div class="r">★4.9</div></div><div class="nm">Ravi K.</div><div class="tags"><span class="tag">Math</span></div><div class="foot"><span class="pr">₹28</span><span class="bk">BOOK</span></div></div></div><div class="nav-b"><div class="item on"><div class="ic">⌂</div>Home</div><div class="item"><div class="ic">▤</div>Bookings</div><div class="item"><div class="ic">✉</div>Messages</div><div class="item"><div class="ic">◉</div>Profile</div></div></div></div></div>
-
-      <div class="phone" style="flex:0 0 240px"><div class="island"></div><div class="status"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i><span class="batt"></span></span></div><div class="phone-screen"><div class="sc-td"><div class="hd"><div class="back">←</div></div><div class="scroll"><div class="photo"><div class="heart">♡</div><div class="top">TOP</div></div><div class="card" style="margin: -22px 0 0;"><div class="col"><div class="v"><span class="st">★</span>4.9</div><div class="l">212 reviews</div></div><div class="col"><div class="v">5+ yrs</div><div class="l">Experience</div></div></div><div class="nm">Kenji Tanaka</div><div class="subj">Math · Statistics</div><div class="fact-grid"><div class="fact"><div class="l">Mon–Sat</div><div class="v">Class days</div></div><div class="fact"><div class="l">EN, HI</div><div class="v">2 languages</div></div></div><div class="expbl">Expertise</div><div class="exps"><div class="exp">Calculus</div><div class="exp">Algebra</div></div></div><div class="foot"><div class="pr"><div class="rt">₹349</div><div class="amt">/hour</div></div><div class="sc-btn cta" style="flex:1">Book</div></div></div></div></div>
-
-      <div class="phone" style="flex:0 0 240px"><div class="island"></div><div class="status"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i><span class="batt"></span></span></div><div class="phone-screen"><div class="sc-book"><div class="hd"><div class="col"><div class="l">MAY · 2026</div><div class="t">My bookings</div></div><div class="add">+</div></div><div class="stats"><div class="stat c1"><div class="v">3</div><div class="l">Upcoming</div></div><div class="stat c2"><div class="v">12</div><div class="l">This month</div></div><div class="stat c3"><div class="v">8.4</div><div class="l">Hours</div></div></div><div class="tabs"><div class="tab on">Upcoming<span class="c">3</span></div><div class="tab">Past<span class="c">12</span></div></div><div class="list"><div class="div-lbl"><div class="lb">NEXT UP</div><div class="ln"></div></div><div class="bcard"><div class="bar"></div><div class="body"><div class="row"><div class="av">K</div><div class="txt"><div class="nm">Kenji T.</div><div class="sb">AP Calculus</div></div><div class="st">CONFIRMED</div></div><div class="count">Starts in 38 min</div><div class="btns"><div class="btn p">JOIN CALL</div></div></div></div></div><div class="nav-b"><div class="item"><div class="ic">⌂</div>Home</div><div class="item on"><div class="ic">▤</div>Bookings</div><div class="item"><div class="ic">✉</div>Messages</div><div class="item"><div class="ic">◉</div>Profile</div></div></div></div></div>
-
-      <div class="phone" style="flex:0 0 240px"><div class="island"></div><div class="status"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i><span class="batt"></span></span></div><div class="phone-screen"><div class="sc-msg"><div class="hd"><div class="col"><div class="t">Messages</div><div class="sb">3 unread · 7 conversations</div></div><div class="cmp">✎</div></div><div class="search"><div class="inp">🔍 Search messages</div></div><div class="list"><div class="m unread"><div class="av a1">K<div class="on"></div></div><div class="body"><div class="nm">Kenji T.</div><div class="pv">Sounds good — see you at 4:30.</div></div><div class="end"><div class="tm">now</div><div class="badge">2</div></div></div><div class="m"><div class="av a2">A<div class="on"></div></div><div class="body"><div class="nm">Amelia C.</div><div class="pv typing">typing…</div></div><div class="end"><div class="tm">12m</div></div></div><div class="m unread"><div class="av a4">S</div><div class="body"><div class="nm">Tutor Me <span class="bd">SUPPORT</span></div><div class="pv">Session rescheduled to Fri 6 PM.</div></div><div class="end"><div class="tm">4h</div><div class="badge">1</div></div></div></div><div class="nav-b"><div class="item"><div class="ic">⌂</div>Home</div><div class="item"><div class="ic">▤</div>Bookings</div><div class="item on"><div class="ic">✉</div>Messages</div><div class="item"><div class="ic">◉</div>Profile</div></div></div></div></div>
-
-      <div class="phone" style="flex:0 0 240px"><div class="island"></div><div class="status"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i><span class="batt"></span></span></div><div class="phone-screen"><div class="sc-prof"><div class="hero"><div class="top"><div class="t">Profile</div><div class="btns"><div class="b">🔔</div></div></div><div class="avwrap"><div class="av">M</div><div class="nm">Maya Okafor</div><div class="em">maya.okafor@gmail.com</div></div></div><div class="statc"><div class="st c1"><div class="v">12</div><div class="l">Sessions</div></div><div class="div"></div><div class="st c2"><div class="v">8.4</div><div class="l">Hours</div></div><div class="div"></div><div class="st c3"><div class="v">4.9★</div><div class="l">Rating</div></div></div><div class="settings"><div class="grp"><div class="row"><div class="ic">P</div><div class="l">Personal info</div><div class="v">→</div></div><div class="row"><div class="ic m">$</div><div class="l">Payment</div><div class="v">••4821</div></div></div></div></div></div></div>
-
-    </div>
 
     <div class="figma-cta" style="margin-top:32px">
       <a class="figma-btn" href="https://www.figma.com/design/US2gbHG1rEm1V6DhtdOJx3/tutor-me?node-id=85-4" target="_blank" rel="noopener noreferrer">
@@ -3013,7 +2972,7 @@
 <footer class="pg">
   <div class="wrap">
 <div class="credits">
-      <span>© 2026 · Manab Jyoti Gogoi</span>
+      <span>© 2026 — Present · Manab Jyoti Gogoi</span>
       <span>Case study · Tutor Me</span>
     </div>
   </div>
@@ -3024,3 +2983,5 @@
   try { localStorage.removeItem('tm-theme'); } catch (e) {}
   document.documentElement.removeAttribute('data-theme');
 </script>
+</body>
+</html>
